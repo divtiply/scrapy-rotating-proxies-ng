@@ -1,14 +1,13 @@
 from __future__ import annotations
 
-import codecs
 import logging
 from functools import partial
+from pathlib import Path
 from typing import TYPE_CHECKING, cast
 from urllib.parse import urlsplit
 
 from scrapy import signals
 from scrapy.exceptions import CloseSpider, NotConfigured
-from scrapy.statscollectors import StatsCollector
 from scrapy.utils.misc import load_object
 from scrapy.utils.url import add_http_if_no_scheme
 from twisted.internet import task
@@ -23,6 +22,7 @@ if TYPE_CHECKING:
     from scrapy.http.request import Request
     from scrapy.http.response import Response
     from scrapy.spiders import Spider
+    from scrapy.statscollectors import StatsCollector
 
     from .policy import BanDetectionPolicy
 
@@ -75,7 +75,7 @@ class RotatingProxyMiddleware:
       Default is 3600 (i.e. 60 min).
     """
 
-    def __init__(  # noqa: PLR0913
+    def __init__(  # noqa: PLR0913, PLR0917
         self,
         proxy_list: Iterable[str],
         logstats_interval: float,
@@ -91,7 +91,7 @@ class RotatingProxyMiddleware:
         self.reanimate_interval = 5
         self.stop_if_no_proxies = stop_if_no_proxies
         self.max_proxies_to_try = max_proxies_to_try
-        self.stats = cast(StatsCollector, crawler.stats)
+        self.stats = crawler.stats
 
         self.log_task: task.LoopingCall | None = None
         self.reanimate_task: task.LoopingCall | None = None
@@ -101,7 +101,7 @@ class RotatingProxyMiddleware:
         s = crawler.settings
         proxy_path = s.get("ROTATING_PROXY_LIST_PATH", None)
         if proxy_path is not None:
-            with codecs.open(proxy_path, "r", encoding="utf8") as f:
+            with Path(proxy_path).open(encoding="utf8") as f:
                 proxy_list = [line.strip() for line in f if line.strip()]
         else:
             proxy_list = s.getlist("ROTATING_PROXY_LIST")
@@ -170,7 +170,7 @@ class RotatingProxyMiddleware:
         the same hostname / ip address share the same slot.
         """
         # FIXME: an option to use website address as a part of slot as well?  # noqa
-        return cast(str, urlsplit(proxy).hostname)
+        return cast("str", urlsplit(proxy).hostname)
 
     def process_exception(
         self,
@@ -308,7 +308,7 @@ class BanDetectionMiddleware:
 
     @classmethod
     def from_crawler(cls, crawler: Crawler) -> Self:
-        return cls(cast(StatsCollector, crawler.stats), cls._load_policy(crawler))
+        return cls(crawler.stats, cls._load_policy(crawler))
 
     @classmethod
     def _load_policy(cls, crawler: Crawler) -> BanDetectionPolicy:
