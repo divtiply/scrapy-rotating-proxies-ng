@@ -146,6 +146,7 @@ skip_install = true
 dependency_groups = [ #
     "test",
 ]
+set_env.COVERAGE_FILE = { replace = "env", name = "COVERAGE_FILE", default = "{work_dir}{/}.coverage" }
 commands = [ #
     ["coverage", "erase"],
 ]
