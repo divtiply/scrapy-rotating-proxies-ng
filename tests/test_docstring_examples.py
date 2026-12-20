@@ -8,6 +8,10 @@ from scrapy.http.response import Response
 from rotating_proxies.middlewares import BanDetectionMiddleware
 
 
+def indent_of(line):
+    return len(line) - len(line.lstrip())
+
+
 def literal_blocks(docstring):
     """Return the code blocks of a docstring: the indented text after a ``::``."""
     lines = inspect.cleandoc(docstring).splitlines()
@@ -17,12 +21,10 @@ def literal_blocks(docstring):
         if not lines[i].rstrip().endswith("::"):
             i += 1
             continue
-        indent = len(lines[i]) - len(lines[i].lstrip())
+        indent = indent_of(lines[i])
         i += 1
         block = []
-        while i < len(lines) and (
-            not lines[i].strip() or len(lines[i]) - len(lines[i].lstrip()) > indent
-        ):
+        while i < len(lines) and (not lines[i].strip() or indent_of(lines[i]) > indent):
             block.append(lines[i])
             i += 1
         blocks.append(textwrap.dedent("\n".join(block)).strip("\n"))
@@ -37,8 +39,10 @@ def examples():
 
 
 def run_example(first_line):
+    block = next((block for block in examples() if block.startswith(first_line)), None)
+    assert block is not None, f"no example starts with {first_line!r}"
     namespace = {}
-    exec(next(block for block in examples() if block.startswith(first_line)), namespace)
+    exec(block, namespace)  # noqa: S102
     return namespace
 
 
