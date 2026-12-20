@@ -180,8 +180,11 @@ Contributing
 * bug tracker: https://github.com/TeamHG-Memex/scrapy-rotating-proxies/issues
 
 To run tests, install tox_ and run ``tox`` from the source checkout.
+Both the tests and the git hooks (ruff and ty through prek_) also run
+automatically on every pull request and on every push to ``master``.
 
 .. _tox: https://tox.readthedocs.io/en/latest/
+.. _prek: https://prek.j178.dev/
 
 ----
 
