@@ -7,6 +7,9 @@ CHANGES
 * dropped Python 3.9, 3.10 and 3.11 support
 * added Python 3.14 and 3.15 support
 * removed ``typing-extensions`` dependency
+* README: install command, PyPI badge and links name this fork
+* README: the description of the default ban rule matches the code
+* restored the examples in the ``BanDetectionMiddleware`` docstring
 
 0.7.0 (2025-04-07)
 ------------------

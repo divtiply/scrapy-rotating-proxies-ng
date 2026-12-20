@@ -1,17 +1,9 @@
-scrapy-rotating-proxies
-=======================
+scrapy-rotating-proxies-ng
+==========================
 
-.. image:: https://img.shields.io/pypi/v/scrapy-rotating-proxies.svg
-   :target: https://pypi.python.org/pypi/scrapy-rotating-proxies
+.. image:: https://img.shields.io/pypi/v/scrapy-rotating-proxies-ng.svg
+   :target: https://pypi.python.org/pypi/scrapy-rotating-proxies-ng
    :alt: PyPI Version
-
-.. image:: https://travis-ci.org/TeamHG-Memex/scrapy-rotating-proxies.svg?branch=master
-   :target: http://travis-ci.org/TeamHG-Memex/scrapy-rotating-proxies
-   :alt: Build Status
-
-.. image:: http://codecov.io/github/TeamHG-Memex/scrapy-rotating-proxies/coverage.svg?branch=master
-   :target: http://codecov.io/github/TeamHG-Memex/scrapy-rotating-proxies?branch=master
-   :alt: Code Coverage
 
 This package provides a Scrapy_ middleware to use rotating proxies,
 check that they are alive and adjust crawling speed.
@@ -25,7 +17,7 @@ Installation
 
 ::
 
-    pip install scrapy-rotating-proxies
+    pip install scrapy-rotating-proxies-ng
 
 Usage
 -----
@@ -38,7 +30,7 @@ Add ``ROTATING_PROXY_LIST`` option with a list of proxies to settings.py::
         # ...
     ]
 
-As an alternative, you can specify a ``ROTATING_PROXY_LIST_PATH`` options
+As an alternative, you can specify a ``ROTATING_PROXY_LIST_PATH`` option
 with a path to a file with proxies, one per line::
 
    ROTATING_PROXY_LIST_PATH = '/my/path/proxies.txt'
@@ -59,7 +51,7 @@ After this all requests will be proxied using one of the proxies from
 the ``ROTATING_PROXY_LIST`` / ``ROTATING_PROXY_LIST_PATH``.
 
 Requests with "proxy" set in their meta are not handled by
-scrapy-rotating-proxies. To disable proxying for a request set
+scrapy-rotating-proxies-ng. To disable proxying for a request set
 ``request.meta['proxy'] = None``; to set proxy explicitly use
 ``request.meta['proxy'] = "<my-proxy-address>"``.
 
@@ -77,13 +69,14 @@ regardless of request url domain.
 Customization
 -------------
 
-``scrapy-rotating-proxies`` keeps track of working and non-working proxies,
+``scrapy-rotating-proxies-ng`` keeps track of working and non-working proxies,
 and re-checks non-working from time to time.
 
 Detection of a non-working proxy is site-specific.
-By default, ``scrapy-rotating-proxies`` uses a simple heuristic:
-if a response status code is not 200, response body is empty or if
-there was an exception then proxy is considered dead.
+By default, ``scrapy-rotating-proxies-ng`` uses a simple heuristic:
+if a response status code is not 200, 301 or 302, if a 200 response has an
+empty body, or if there was an exception other than
+``scrapy.exceptions.IgnoreRequest``, then proxy is considered dead.
 
 You can override ban detection method by passing a path to
 a custom BanDetectionPolicy in ``ROTATING_PROXY_BAN_POLICY`` option, e.g.::
@@ -129,7 +122,7 @@ request and a bad proxy should be different: if it is a proxy to blame
 it makes sense to retry the request with a different proxy.
 
 Non-working proxies could become alive again after some time.
-``scrapy-rotating-proxies`` uses a randomized exponential backoff for these
+``scrapy-rotating-proxies-ng`` uses a randomized exponential backoff for these
 checks - first check happens soon, if it still fails then next check is
 delayed further, etc. Use ``ROTATING_PROXY_BACKOFF_BASE`` to adjust the
 initial delay (by default it is random, from 0 to 5 minutes). The randomized
@@ -168,7 +161,7 @@ FAQ
 Q: Where to get proxy lists? How to write and maintain ban rules?
 
 A: It is up to you to find proxies and maintain proper ban rules
-for web sites; ``scrapy-rotating-proxies`` doesn't have anything built-in.
+for web sites; ``scrapy-rotating-proxies-ng`` doesn't have anything built-in.
 There are commercial proxy services like https://crawlera.com/ which can
 integrate with Scrapy (see https://github.com/scrapy-plugins/scrapy-crawlera)
 and take care of all these details.
@@ -176,15 +169,9 @@ and take care of all these details.
 Contributing
 ------------
 
-* source code: https://github.com/TeamHG-Memex/scrapy-rotating-proxies
-* bug tracker: https://github.com/TeamHG-Memex/scrapy-rotating-proxies/issues
+* source code: https://github.com/divtiply/scrapy-rotating-proxies-ng
+* bug tracker: https://github.com/divtiply/scrapy-rotating-proxies-ng/issues
 
 To run tests, install tox_ and run ``tox`` from the source checkout.
 
 .. _tox: https://tox.readthedocs.io/en/latest/
-
-----
-
-.. image:: https://hyperiongray.s3.amazonaws.com/define-hg.svg
-    :target: https://www.hyperiongray.com/?pk_campaign=github&pk_kwd=scrapy-rotating-proxies
-    :alt: define hyperiongray
