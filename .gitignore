@@ -2,6 +2,7 @@
 *.joblib
 *egg-info
 .tox
+.venv
 build
 dist
 .idea

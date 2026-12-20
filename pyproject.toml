@@ -97,97 +97,31 @@ include = [ #
 docstring-code-format = true
 
 [tool.ruff.lint]
-select = [
-    "AIR",   # airflow
-    "ERA",   # eradicate
-    "FAST",  # fast-api
-    "YTT",   # flake8-2020
-    "ANN",   # flake8-annotations
-    "ASYNC", # flake8-async
-    "S",     # flake8-bandit
-    "BLE",   # flake8-blind-except
-    "FBT",   # flake8-boolean-trap
-    "B",     # flake8-bugbear
-    "A",     # flake8-builtins
-    "COM",   # flake8-commas
-    "C4",    # flake8-comprehensions
-    # "CPY", # flake8-copyright
-    "DTZ",  # flake8-datetimez
-    "T10",  # flake8-debugger
-    "DJ",   # flake8-django
-    "EM",   # flake8-errmsg
-    "EXE",  # flake8-executable
-    "FIX",  # flake8-fixme
-    "FA",   # flake8-future-annotations
-    "INT",  # flake8-gettext
-    "ISC",  # flake8-implicit-str-concat
-    "ICN",  # flake8-import-conventions
-    "LOG",  # flake8-logging
-    "G",    # flake8-logging-format
-    "INP",  # flake8-no-pep420
-    "PIE",  # flake8-pie
-    "T20",  # flake8-print
-    "PYI",  # flake8-pyi
-    "PT",   # flake8-pytest-style
-    "Q",    # flake8-quotes
-    "RSE",  # flake8-raise
-    "RET",  # flake8-return
-    "SLF",  # flake8-self
-    "SIM",  # flake8-simplify
-    "SLOT", # flake8-slots
-    "TID",  # flake8-tidy-imports
-    "TD",   # flake8-todos
-    "TC",   # flake8-type-checking
-    "ARG",  # flake8-unused-arguments
-    "PTH",  # flake8-use-pathlib
-    "FLY",  # flynt
-    "I",    # isort
-    "C90",  # mccabe
-    "NPY",  # numpy
-    "PD",   # pandas-vet
-    "N",    # pep8-naming
-    "PERF", # perflint
-    "E",    # pycodestyle
-    "W",    # pycodestyle-warnings
-    # "DOC", # pydoclint
-    "D",    # pydocstyle
-    "F",    # pyflakes
-    "PGH",  # pygrep-hooks
-    "PL",   # pylint
-    "UP",   # pyupgrade
-    "FURB", # refurb
-    "RUF",  # ruff-specific
-    "TRY",  # tryceratops
-]
-ignore = [
-    "PGH003", # blanket-type-ignore
-    "PGH004", # blanket-noqa
-    "TD001",  # invalid-todo-tag
-    "TD002",  # missing-todo-author
-    "TD003",  # missing-todo-link
-    "COM812", # missing-trailing-comma
-    "COM819", # prohibited-trailing-comma
-    "D100",   # undocumented-public-module
-    "D101",   # undocumented-public-class
-    "D102",   # undocumented-public-method
-    "D104",   # undocumented-public-package
-    "D105",   # undocumented-magic-method
-    "D106",   # undocumented-public-nested-class
-    "D107",   # undocumented-public-init
-    "D203",   # incorrect-blank-line-before-class
-    "D213",   # multi-line-summary-second-line
+extend-select = [ #
+    "ANN", # flake8-annotations
+    "PT",  # flake8-pytest-style
+    "T20", # print
 ]
 
 [tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["F401", "F403", "F405"]
-"{test_*.py,*_test.py}" = ["D", "ANN", "S101", "PLR2004", "SLF"]
-"tests/**" = ["INP001"]
+"{test_*.py,*_test.py}" = ["ANN"]
 
 # [tool.ruff.lint.pydocstyle]
 # # convention = "google"  # Accepts: "google", "numpy", or "pep257".
 
 # [tool.ruff.lint.flake8-type-checking]
 # runtime-evaluated-base-classes = ["scrapy.spiders.Spider"]
+
+
+[tool.ty.environment]
+python-version = "3.9"
+
+[tool.ty.src]
+include = [ #
+    "src",
+    "tests",
+]
 
 
 [tool.tox]

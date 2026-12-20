@@ -57,13 +57,13 @@ class Proxies:
         available = list(self.unchecked | self.good)
         if not available:
             return None
-        return random.choice(available)  # noqa: S311
+        return random.choice(available)
 
     def get_proxy(self, proxy_address: str | None) -> str | None:
         """Return complete proxy name associated with a hostport of a given
         ``proxy_address``. If ``proxy_address`` is unknown or empty,
         return None.
-        """  # noqa: D205
+        """
         if not proxy_address:
             return None
         hostport = extract_proxy_hostport(proxy_address)
@@ -110,7 +110,7 @@ class Proxies:
         now = _time or time.time()
         for proxy in list(self.dead):
             state = self.proxies[proxy]
-            assert state.next_check is not None  # noqa: S101
+            assert state.next_check is not None
             if state.next_check <= now:
                 self.dead.remove(proxy)
                 self.unchecked.add(proxy)
@@ -172,4 +172,4 @@ def exp_backoff_full_jitter(
     attempt: int, cap: float = 3600, base: float = 300
 ) -> float:
     """Exponential backoff time with Full Jitter."""
-    return random.uniform(0, exp_backoff(attempt, cap, base))  # noqa: S311
+    return random.uniform(0, exp_backoff(attempt, cap, base))
