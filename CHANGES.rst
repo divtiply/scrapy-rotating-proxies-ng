@@ -1,6 +1,13 @@
 CHANGES
 =======
 
+0.7.1 (unreleased)
+------------------
+
+* dropped Python 3.9, 3.10 and 3.11 support
+* added Python 3.14 and 3.15 support
+* removed ``typing-extensions`` dependency
+
 0.7.0 (2025-04-07)
 ------------------
 

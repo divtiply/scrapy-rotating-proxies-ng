@@ -13,17 +13,13 @@ classifiers = [
     "Operating System :: OS Independent",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
-requires-python = ">=3.9"
-dependencies = [ #
-    "scrapy>=2.10",
-    "typing-extensions>=4.10.0",
-]
+requires-python = ">=3.12"
+dependencies = ["scrapy>=2.10"]
 
 [project.urls]
 source = "https://github.com/divtiply/scrapy-rotating-proxies-ng"
@@ -75,7 +71,7 @@ output = "coverage/lcov.info"
 
 
 [tool.pyright]
-pythonVersion = "3.9"
+pythonVersion = "3.12"
 include = [ #
     "src",
     "tests",
@@ -85,7 +81,7 @@ include = [ #
 
 
 [tool.ruff]
-target-version = "py39"
+target-version = "py312"
 include = [ #
     "pyproject.toml",
     "src/**/*.py",
@@ -115,7 +111,7 @@ extend-select = [ #
 
 
 [tool.ty.environment]
-python-version = "3.9"
+python-version = "3.12"
 
 [tool.ty.src]
 include = [ #
@@ -130,11 +126,10 @@ requires = [ #
     "tox-uv>=1.25.0",
 ]
 env_list = [ #
+    "3.15",
+    "3.14",
     "3.13",
     "3.12",
-    "3.11",
-    "3.10",
-    "3.9",
     "clean",
     "report",
 ]
@@ -163,7 +158,7 @@ commands = [ #
 ]
 
 [tool.tox.env.report]
-depends = ["3.13", "3.12", "3.11", "3.10", "3.9"]
+depends = ["3.15", "3.14", "3.13", "3.12"]
 skip_install = true
 dependency_groups = [ #
     "test",
