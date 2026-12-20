@@ -190,6 +190,16 @@ ignore = [
 # runtime-evaluated-base-classes = ["scrapy.spiders.Spider"]
 
 
+[tool.ty.environment]
+python-version = "3.9"
+
+[tool.ty.src]
+include = [ #
+    "src",
+    "tests",
+]
+
+
 [tool.tox]
 requires = [ #
     "tox>=4.25.0",
