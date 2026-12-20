@@ -75,11 +75,11 @@ class RotatingProxyMiddleware:
       Default is 3600 (i.e. 60 min).
     """
 
-    def __init__(  # noqa: PLR0913, PLR0917
+    def __init__(
         self,
         proxy_list: Iterable[str],
         logstats_interval: float,
-        stop_if_no_proxies: bool,  # noqa: FBT001
+        stop_if_no_proxies: bool,
         max_proxies_to_try: int,
         backoff_base: float,
         backoff_cap: float,
@@ -110,7 +110,7 @@ class RotatingProxyMiddleware:
         mw = cls(
             proxy_list=proxy_list,
             logstats_interval=s.getfloat("ROTATING_PROXY_LOGSTATS_INTERVAL", 30),
-            stop_if_no_proxies=s.getbool("ROTATING_PROXY_CLOSE_SPIDER", False),  # noqa: FBT003
+            stop_if_no_proxies=s.getbool("ROTATING_PROXY_CLOSE_SPIDER", False),
             max_proxies_to_try=s.getint("ROTATING_PROXY_PAGE_RETRY_TIMES", 5),
             backoff_base=s.getfloat("ROTATING_PROXY_BACKOFF_BASE", 300),
             backoff_cap=s.getfloat("ROTATING_PROXY_BACKOFF_CAP", 3600),
@@ -144,20 +144,20 @@ class RotatingProxyMiddleware:
     def process_request(
         self,
         request: Request,
-        spider: Spider,  # noqa: ARG002
+        spider: Spider,
     ) -> None:
         if "proxy" in request.meta and not request.meta.get("_rotating_proxy"):
             return
         proxy = self.proxies.get_random()
         if not proxy:
             if self.stop_if_no_proxies:
-                raise CloseSpider("no_proxies")  # noqa: EM101
+                raise CloseSpider("no_proxies")
             logger.warning("No proxies available; marking all proxies as unchecked")
             self.proxies.reset()
             proxy = self.proxies.get_random()
             if proxy is None:
                 logger.error("No proxies available even after a reset.")
-                raise CloseSpider("no_proxies_after_reset")  # noqa: EM101
+                raise CloseSpider("no_proxies_after_reset")
 
         request.meta["proxy"] = proxy
         request.meta["download_slot"] = self.get_proxy_slot(proxy)
@@ -169,13 +169,13 @@ class RotatingProxyMiddleware:
         By default it doesn't take port in account, i.e. all proxies with
         the same hostname / ip address share the same slot.
         """
-        # FIXME: an option to use website address as a part of slot as well?  # noqa
+        # FIXME: an option to use website address as a part of slot as well?
         return cast("str", urlsplit(proxy).hostname)
 
     def process_exception(
         self,
         request: Request,
-        exception: Exception,  # noqa: ARG002
+        exception: Exception,
         spider: Spider,
     ) -> Request | None:
         return self._handle_result(request, spider)
