@@ -7,6 +7,8 @@ CHANGES
 * dropped Python 3.9, 3.10 and 3.11 support
 * added Python 3.14 and 3.15 support
 * removed ``typing-extensions`` dependency
+* added ``py.typed`` and the ``Typing :: Typed`` classifier, so type
+  checkers see the type hints
 
 0.7.0 (2025-04-07)
 ------------------

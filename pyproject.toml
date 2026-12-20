@@ -17,6 +17,7 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
+    "Typing :: Typed",
 ]
 requires-python = ">=3.12"
 dependencies = ["scrapy>=2.10"]
@@ -76,8 +77,6 @@ include = [ #
     "src",
     "tests",
 ]
-# venvPath = "."
-# venv = ".venv"
 
 
 [tool.ruff]
@@ -86,7 +85,6 @@ include = [ #
     "pyproject.toml",
     "src/**/*.py",
     "tests/**/*.py",
-    "scripts/**/*.py",
 ]
 
 [tool.ruff.format]
@@ -102,12 +100,6 @@ extend-select = [ #
 [tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["F401", "F403", "F405"]
 "{test_*.py,*_test.py}" = ["ANN"]
-
-# [tool.ruff.lint.pydocstyle]
-# # convention = "google"  # Accepts: "google", "numpy", or "pep257".
-
-# [tool.ruff.lint.flake8-type-checking]
-# runtime-evaluated-base-classes = ["scrapy.spiders.Spider"]
 
 
 [tool.ty.environment]
@@ -126,11 +118,11 @@ requires = [ #
     "tox-uv>=1.25.0",
 ]
 env_list = [ #
+    "clean",
     "3.15",
     "3.14",
     "3.13",
     "3.12",
-    "clean",
     "report",
 ]
 skip_missing_interpreters = true
@@ -139,6 +131,7 @@ skip_missing_interpreters = true
 description = "run the tests with pytest under {env_name}"
 package = "wheel"
 wheel_build_env = ".pkg"
+depends = ["clean"]
 dependency_groups = [ #
     "test",
 ]
@@ -169,11 +162,3 @@ commands = [ #
     ["coverage", "report"],
     ["coverage", "html"],
 ]
-
-
-[tool.bumpversion]
-current_version = "0.7.0"
-
-
-[tool.towncrier]
-name = "scrapy-rotating-proxies-ng"
