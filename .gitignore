@@ -1,17 +1,10 @@
 *.pyc
-*.joblib
 *egg-info
 .tox
 .venv
 build
 dist
 .idea
-.ipynb_checkpoints
-htmlcov
 .coverage.*
 .coverage
-.cache
-docs/_build
-.hypothesis
-.html
 coverage/
